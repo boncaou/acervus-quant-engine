@@ -82,6 +82,16 @@ td.wrapc{white-space:normal;min-width:240px;max-width:440px;text-align:left;font
 .c-falta{color:var(--bad)} .c-activa{color:var(--good)} .c-pausada{color:var(--pause)} .c-espera{color:var(--warn)} .c-excluida{color:var(--muted)} .c-sinbt{color:var(--accent)}
 .flag{font:500 11px var(--f-mono);padding:1px 5px;border-radius:3px;background:var(--panel2);color:var(--ink2);margin-left:4px}
 .flag.w{color:var(--warn)} .flag.b{color:var(--bad)}
+.flag.g{color:var(--good)}
+.lim{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.lim .panel p{margin:6px 0 0;font-size:13px;line-height:1.5}
+.lim .lh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lim .ln,.steps>li::before{font:700 12px var(--f-mono);color:var(--accent)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:st}
+.steps>li{counter-increment:st;font-size:13px;line-height:1.55;padding-left:44px;position:relative}
+.steps>li::before{content:counter(st);position:absolute;left:16px;top:15px;font-size:14px}
+.steps>li>div{margin-top:4px;color:var(--ink2)}
+.steps ul{margin:4px 0 4px;padding-left:18px}
 .pos{color:var(--good)} .neg{color:var(--bad)}
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -155,6 +165,7 @@ input.inl{width:84px;padding:3px 5px;font-size:12px}
   <section class="view" id="v-cruce" data-tab="cruce" hidden></section>
   <section class="view" id="v-logica" data-tab="logica"></section>
   <section class="view" id="v-reco" data-tab="reco" hidden></section>
+  <section class="view" id="v-limites" data-tab="limites" hidden></section>
   <section class="view" id="v-fuentes" data-tab="fuentes" hidden></section>
 </main>
 
@@ -298,11 +309,11 @@ function hex2rgb(h){h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.slice(i
 function mix(a,b,t){const A=hex2rgb(a),B=hex2rgb(b);return 'rgb('+A.map((x,i)=>Math.round(x+(B[i]-x)*t)).join(',')+')'}
 const PAL=()=>['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'].map(cssv);
 /* ---------- tabs ---------- */
-const TABS=[['logica','Lógica'],['margen','Margen ETF vs Futuro'],['correlaciones','Correlaciones'],['estrategias','Estrategias'],['riesgo','Riesgo'],['optimizador','Optimizador'],['reco','Recomendación'],['cruce','Cruce MC vs backtest'],['fuentes','Supuestos y fuentes']];
+const TABS=[['logica','Lógica'],['margen','Margen ETF vs Futuro'],['correlaciones','Correlaciones'],['estrategias','Estrategias'],['riesgo','Riesgo'],['optimizador','Optimizador'],['reco','Recomendación'],['cruce','Cruce MC vs backtest'],['limites','Limitaciones'],['fuentes','Supuestos y fuentes']];
 const tabsEl=document.getElementById('tabs');
 TABS.forEach(([k,l])=>{const b=document.createElement('button');b.role='tab';b.textContent=l;b.dataset.k=k;b.setAttribute('aria-selected',k===ST.tab);b.onclick=()=>{ST.tab=k;try{history.replaceState(null,'','#'+k)}catch(e){}showTab()};tabsEl.append(b)});
 function showTab(){for(const b of tabsEl.children)b.setAttribute('aria-selected',b.dataset.k===ST.tab);for(const v of document.querySelectorAll('section.view'))v.hidden=v.dataset.tab!==ST.tab;render()}
-function render(){({resumen:rResumen,estrategias:rEstr,margen:rMargen,riesgo:rRiesgo,correlaciones:rCorr,optimizador:rOpt,reco:rReco,logica:rLogica,cruce:rCruce,fuentes:rFuentes})[ST.tab]()}
+function render(){({resumen:rResumen,estrategias:rEstr,margen:rMargen,riesgo:rRiesgo,correlaciones:rCorr,optimizador:rOpt,reco:rReco,logica:rLogica,cruce:rCruce,limites:rLimit,fuentes:rFuentes})[ST.tab]()}
 /* ---------- controles ---------- */
 const cf=document.getElementById('c-from'),ct=document.getElementById('c-to');
 for(let y=2000;y<=2026;y++){cf.add(new Option(y,y));ct.add(new Option(y,y))}cf.value=ST.from;ct.value=ST.to;
@@ -849,6 +860,79 @@ function rLogica(){
   for(const tr of el.querySelectorAll('tr[data-n]'))tr.onclick=()=>{ST.lg=tr.dataset.n;rLogica();el.querySelector('h3').scrollIntoView&&el.querySelectorAll('.panel')[1].scrollIntoView({behavior:'smooth',block:'start'})};
 }
 /* ================= FUENTES ================= */
+/* ================= LIMITACIONES Y PROCEDIMIENTO ================= */
+function rLimit(){
+  const ok=t=>`<span class="flag g">Comprobado${t?' · '+t:''}</span>`,nv=t=>`<span class="flag w">No verificado${t?' · '+t:''}</span>`;
+  const L=[
+   ['Historia del futuro (Data1)',ok('16/11'),
+    'MultiCharts corre la estrategia sobre las velas del futuro (Data1) y cuenta ahí el MaxBarsBack. Aunque el ETF tenga 20 años de historia, si el futuro tiene pocas velas la estrategia no arranca y se queda en "calculating…".',
+    'El 16/11 los 7 charts sectoriales (XA?Z26) estaban en "calculating…": XAY tiene 48 velas y su MaxBarsBack es 50. Si el chart usa un contrato con fecha, cada roll empieza la historia de cero.',
+    'Pasos 1 y 6'],
+   ['Horario de las velas',ok('ES 1, 09/11'),
+    'El futuro opera casi todo el día (18:00 a 17:00 de Nueva York) y el ETF de 9:30 a 16:00. Si la vela del futuro no cierra a la misma hora que la del ETF, MultiCharts decide con una vela vieja y la orden sale un día tarde.',
+    'En octubre, las 11 entradas que se pudieron comparar salieron un día después que en el backtest. Con el horario igualado, las entradas de ES 1 coinciden con el backtest.',
+    'Pasos 4 y 5'],
+   ['Varios charts en el mismo futuro',ok('16/11'),
+    'IB solo ve una posición neta por futuro. Con varios charts en modo SA sobre el mismo futuro, cada chart toma la posición de los otros como si fuera suya.',
+    'El 16/11 los 4 charts de ES 1 muestran el largo de ES que abrió IM-SMA3 en ES 2.',
+    'Paso 8'],
+   ['El stop',ok('16/11'),
+    'El stop por ATR20 se calcula con las velas del futuro, no con las del ETF, así que no es idéntico al del backtest. Además la orden es DAY: vence al cierre de la sesión y de noche no hay stop. Un gap puede pasar el stop de largo.',
+    'Si el futuro abre muy por debajo del stop, la orden se llena al precio de apertura, no al del stop. Y si MultiCharts no la vuelve a enviar al día siguiente, la posición queda sin stop.',
+    'Paso 7'],
+   ['Proxies que no replican al ETF','',
+    'En algunos charts la señal sale de un ETF y la orden va a un futuro que sigue otra cosa. Un día pueden moverse distinto.',
+    'XAB (sector materiales) con la señal de XME (metales y minería). NKD (Nikkei 225 en dólares) con la de EWJ (MSCI Japón). CL (petróleo) con la de USO.',
+    'Tenerlo en cuenta al comparar con el backtest'],
+   ['Rolls',nv('fecha de CL'),
+    'Los futuros vencen y hay que pasar al contrato siguiente. Entre contratos hay un salto de precio que el ETF no tiene, y si el chart usa el contrato con fecha la historia empieza de cero.',
+    'CLZ6 vence alrededor del 20/11/2026. GC y SI Z6: primer aviso de entrega el 30/11/2026. Índices y sectoriales Z6 vencen el 18/12/2026 (pasar a H7 cerca del 10/12).',
+    'Paso 10'],
+   ['ETFs sin futuro','',
+    'Algunos ETFs del backtest no tienen un futuro equivalente, así que esas estrategias no se pueden convertir.',
+    'EEM, IBB, EWC y EWQ: 7 estrategias del backtest quedan fuera. IBB sí se usa como Data3, solo para la señal.',
+    '—'],
+   ['Liquidez de los sectoriales',ok('16/11'),
+    'Los E-mini Select Sector se negocian poco. Con poco volumen el precio de entrada o salida puede ser peor que el de la vela (slippage). Todavía no está medido.',
+    'El 16/11 XAY tuvo un volumen de 59 contratos.',
+    'Revisar el precio de cada fill contra la vela'],
+   ['Exposición distinta','',
+    '1 contrato no vale lo mismo que el trade del backtest, que usa unos $100k por trade. El mismo % de ganancia son dólares distintos, y los contratos no se pueden partir.',
+    '1 NQ vale cerca de $580k, 1 ES $387k, 1 XAF $174k y 1 CL $102k.',
+    'Ver la pestaña Margen ETF vs Futuro']
+  ];
+  const P=[
+   ['Escoge un Data1 con historia suficiente',
+    'Usa el continuo de dxFeed (@ES, @NQ, @GC…), que trae años de velas. Si usas un contrato con fecha (por ejemplo XAYZ26), revisa que tenga más velas que el MaxBarsBack del paso 6: Ctrl + Shift + D (Data Window) sobre la última vela y mira el Bar #. Mientras el chart diga "calculating…", deja el SA apagado.',
+    nv('si dxFeed tiene continuos de los sectoriales (@XAY, @XAK…)')],
+   ['Mapea el futuro al contrato de IB',
+    'File → Broker Profiles → Symbol Mapping → Interactive Brokers. IB usa el año de un dígito: @ES → <b>ESZ6</b> (no ESZ26). Nunca uses el botón "auto": mapeó @ES → @ES y las órdenes se rechazaban.',''],
+   ['Arma las series del chart',
+    '<b>Data1</b> = futuro (solo para comprar y vender). <b>Data2</b> = ETF de la señal. <b>Data3</b> = segundo ETF, si la lógica lo usa. En el código, todo lo que en el original no tenía sufijo pasa a <b>data2</b> y lo que era data3 sigue en <b>data3</b>. Ojo: en MultiCharts una referencia sin sufijo lee el Data1, o sea el futuro.',''],
+   ['Pon el mismo horario en todas las series',
+    'Clic derecho → Format Instruments → Format → Settings.<ul><li>Data1 de CME/CBOT (ES, NQ, RTY, YM, NKD y los sectoriales XA*): plantilla <b>"Futuros RTH NY - Chicago"</b> (08:30 a 15:00 de Chicago = 09:30 a 16:00 de Nueva York). '+ok('ES 1')+'</li><li>Data1 de GC, SI y CL: <b>"US Stocks (Regular Trading Hours)"</b>. '+nv('contra IB')+'</li><li>ETFs (Data2 y Data3): <b>"US Stocks (Regular Trading Hours)"</b>.</li><li>En todas las series: <b>Build from Minutes</b> activado y <b>300</b> barras.</li></ul>',''],
+   ['Activa Realtime-history matching',
+    'Format Signals → Properties… → Backtesting → Advanced → marca <b>Realtime-history matching</b>. Junto con el paso 4, hace que el chart decida con la vela del ETF del día y la orden salga a la apertura siguiente, como en el backtest.',''],
+   ['Ajusta el MaxBarsBack a la ventana más larga del código',
+    'Properties… → "Maximum number of bars study will reference". Pon al menos la ventana más larga que use la lógica: average(Volume,50) necesita 50; CompositeEMA(8,20,50,200) necesita 200. El Data1 y las 300 barras del paso 4 tienen que superar ese número.',
+    nv('cuántas velas pide exactamente la EMA de 200 en XAY')],
+   ['Calcula el stop con precios del futuro',
+    'El stop por ATR20 se calcula sobre el Data1 y se envía como orden de stop del futuro. Como la orden es DAY, revisa cada mañana que el stop se haya vuelto a enviar.',''],
+   ['Deja un solo chart en SA por futuro',
+    'Si dos estrategias usan el mismo futuro, pásalas a modo Async (AA). Cada día, la suma de Strategy Positions de ese futuro tiene que ser igual a Open Positions en IB.',
+    nv('modo AA en este sistema')],
+   ['Comprueba antes de encender el SA',
+    '<ul><li>La última vela del Data1 y del ETF cierra igual que en IB (09:30 a 16:00).</li><li>En List of Trades, cada entrada cae a la apertura del día hábil siguiente a la señal, igual que en el backtest.</li><li>El chart ya no dice "calculating…".</li></ul>Solo entonces enciende el SA.',''],
+   ['Revisa cada día y en cada roll',
+    'Después del cierre compara Strategy Positions con Open Positions de IB, y las órdenes con el backtest. En cada roll cambia el mapeo con la posición en cero; si el chart usa el contrato con fecha, vuelve al paso 1.','']
+  ];
+  document.getElementById('v-limites').innerHTML=`<h2>Limitaciones y procedimiento de la conversión ETF → futuro</h2>
+  <p class="note">La señal se calcula con las velas del ETF (Data2, y Data3 cuando la lógica usa un segundo ETF), igual que en el backtest. El futuro (Data1) solo sirve para comprar y vender 1 contrato. En teoría es lo mismo que operar el ETF; en la práctica hay diferencias. ${ok('')} = ya se vio en el sistema. ${nv('')} = falta confirmarlo.</p>
+  <h3 style="margin-top:6px">Limitaciones</h3>
+  <div class="lim">${L.map(([t,b,q,e,f],i)=>`<div class="panel"><div class="lh"><span class="ln">${i+1}</span><b>${t}</b>${b}</div><p>${q}</p><p class="small"><b>Ejemplo:</b> ${e}</p><p class="small"><b>Qué hacer:</b> ${f}</p></div>`).join('')}</div>
+  <h3 style="margin-top:22px">Procedimiento para una conversión correcta</h3>
+  <ol class="steps">${P.map(([t,q,b])=>`<li class="panel"><b>${t}</b>${b?' '+b:''}<div>${q}</div></li>`).join('')}</ol>`;
+}
 function rFuentes(){
   document.getElementById('v-fuentes').innerHTML=`<h2>Supuestos y fuentes</h2>
   <div class="grid2"><div class="panel"><h3>Datos</h3><ul class="src">
