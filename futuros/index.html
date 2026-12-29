@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Acervus Capital · Prueba de futuros | MultiCharts</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Seguimiento de las operaciones simuladas en MultiCharts e IBKR Paper del 24 de noviembre al 24 de diciembre de 2026.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_VE">
+<meta property="og:title" content="Acervus Capital · Seguimiento de futuros">
+<meta property="og:description" content="24 nov – 24 dic 2026 · Operaciones simuladas, P&amp;L, métricas e incidencias de la prueba en MultiCharts.">
+<meta property="og:url" content="https://boncaou.github.io/acervus-quant-engine/futuros/"></head><body style="margin:0;background:#080e15">
+<div id="acervus-panel-26">
+<style>
+#acervus-panel-26{--bg:#080e15;--card:#101a25;--muted:#9bafc6;--sub:#c2cfe0;--line:#253749;--accent:#ffb65b;--good:#48dfbc;--bad:#ff8586;--bench:#99acff;--mono:Consolas,'SFMono-Regular',monospace;color-scheme:dark;background:var(--bg);color:#f1f5fb;font:14px/1.45 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;min-width:0;text-align:left;padding-bottom:22px}
+#acervus-panel-26 *{box-sizing:border-box}
+#acervus-panel-26 [hidden]{display:none!important}
+.wrap{max-width:1590px;margin:auto;padding:0 3.3vw}
+header{border-bottom:1px solid var(--line);background:#0b141e}
+.row,.top,.logo,.segments,nav,.legend,.filters,.statsline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top{min-height:51px;padding-top:7px;padding-bottom:7px}
+.logo{color:var(--accent);font-size:11px;letter-spacing:1.4px;gap:9px;font-weight:600}
+.logo b{font-size:18px;letter-spacing:1px;font-weight:800}
+#headerDate{margin-left:auto;color:var(--muted);font:11px var(--mono);letter-spacing:.9px}
+h1,h2,h3,p{margin:0;color:inherit;line-height:1.38}
+h1{font-size:clamp(25px,2.2vw,36px);letter-spacing:-1.1px;font-weight:630}
+h2{font-size:17px;font-weight:620;letter-spacing:-.2px}
+h3{font-size:14px;font-weight:620}
+.title{justify-content:space-between;margin:17px 0}.subtitle{font-size:13px;color:var(--sub);margin-top:5px}
+.tag,.badge{color:var(--accent);background:#ffb65b12;border:1px solid #ffb65b55;border-radius:4px;font-size:11px;font-weight:650;letter-spacing:1px;padding:4px 9px}
+button,input,select,.download{font:inherit;border:1px solid #354a60;background:#142232;color:inherit;padding:7px 11px;border-radius:5px;min-width:0;max-width:100%}
+button,.download{cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap;text-decoration:none;line-height:1.4}
+button:hover,.download:hover{border-color:var(--accent);color:var(--accent)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top button,.download{font-size:12px;padding:5px 10px}.segments{border:1px solid var(--line);padding:3px;background:#0f1924;gap:2px;border-radius:6px}
+.segments button{background:transparent;color:var(--sub);border:0;padding:7px 13px}
+.segments button.on{background:var(--accent);color:#1c140b}.segments.mini button{padding:4px 9px;font-size:12px}.segments.mini button.on{background:#354a60;color:#fff}
+.choices{margin:0 0 12px;gap:8px}.choices button{font-size:12px}.choices button.on{color:var(--good);background:#10352f;border-color:#228c76}.right{margin-left:auto}
+.options{background:#101b27;border:1px solid var(--line);border-radius:7px}
+.filters{padding:10px 14px;gap:12px;align-items:center}.filters label{display:flex;gap:9px;align-items:center;color:var(--sub);font-size:12px;flex:1 1 auto;min-width:0}
+.filters select{flex:1;color:#f1f5fb;font-size:13px;font-weight:500;max-width:100%}
+.coverage{border-top:1px solid var(--line);padding:7px 14px;font-size:12px;color:var(--sub);gap:10px}
+.tiny{font-size:10px;letter-spacing:1px;color:var(--accent);font-weight:700;text-transform:uppercase}
+nav{border-bottom:1px solid var(--line);gap:24px;margin:4px 0 15px;flex-wrap:nowrap;overflow:auto}
+nav button{padding:11px 0;color:var(--muted);font-size:14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent}
+nav button.on{color:var(--accent);border-color:var(--accent)}
+nav button:last-child{margin-left:auto}nav button span{font:12px var(--mono);color:var(--sub)}nav button.hot{color:var(--accent)}
+article,.kpis{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 15px;padding:17px 19px;min-width:0}
+.kpis{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr 1fr;padding:14px 0}
+.kpis>div{padding:0 18px;border-left:1px solid var(--line);min-width:0}.kpis>div:first-child{border:0}
+small,.eyebrow{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.82px;text-transform:uppercase}
+.num{font:600 clamp(19px,1.72vw,30px)/1.53 var(--mono);letter-spacing:-.8px;white-space:nowrap}
+.hint,.note,.muted{color:var(--muted);font-size:12px;line-height:1.55}.note{margin-top:10px}.hint{display:block;color:var(--sub)}
+.pos{color:var(--good)!important}.neg{color:var(--bad)!important}.gold{color:var(--accent)!important}.bench{color:var(--bench)}
+.link{color:var(--accent);background:transparent;border:0;padding:0;font-weight:600;font-size:inherit;white-space:normal;text-align:left}
+.link:hover{text-decoration:underline}.alert{padding:10px 14px;border:1px solid #763949;background:#311e27;color:#ffd3d2;font-size:13px;border-radius:6px;gap:8px;margin-bottom:12px}
+.alert b{color:#ffaaaa}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:15px}
+.between{justify-content:space-between;gap:10px}
+.legend{font-size:12px;color:var(--sub);gap:13px}.swatch{display:inline-block;vertical-align:middle;margin-right:6px;width:19px;border-top:2px solid var(--good)}.swatch.compare{border-top:2px dashed var(--bench)}.swatch.mark{border-top:2px dashed var(--accent)}
+#plot{position:relative;min-width:0;margin:8px 0 0;touch-action:pan-y}
+#plot svg{display:block;width:100%;overflow:hidden}
+#tooltip26{position:absolute;z-index:3;max-width:94%;pointer-events:none;border:1px solid #4b647e;background:#0a1320;box-shadow:0 6px 23px #0005;border-radius:6px;padding:10px 13px;font-size:12px;min-width:min(198px,96%);color:var(--sub)}
+#tooltip26 b{color:#fff}#tooltip26 div{display:flex;justify-content:space-between;gap:14px;margin-top:4px}
+.statsline{gap:8px 20px;padding-top:11px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+.statsline b{font-family:var(--mono);font-weight:600;font-size:13px;margin-left:4px}
+.kv{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:8px 0;color:var(--sub);font-size:13px}
+.kv b{font:600 14px/1.45 var(--mono);color:#edf3ff;text-align:right}.kv:last-child{padding-bottom:0}
+article>h2,.spacer{margin-bottom:12px}.tbl{overflow:auto;width:100%}table{width:100%;border-collapse:collapse;color:var(--sub);font-size:13px;white-space:nowrap}th,td{padding:10px 11px;text-align:right;border-bottom:1px solid var(--line);font-family:var(--mono)}th{font-family:inherit;font-weight:550;font-size:12px;background:#0d1721;color:var(--muted)}
+th:first-child,td:first-child,.left{text-align:left}td:first-child,th:first-child{padding-left:6px}td:last-child,th:last-child{padding-right:6px}
+tbody tr:hover{background:#172738}tfoot td{font-weight:600;color:#f1f5fb;border:none}
+td button,th button{font:inherit}th .link{color:var(--sub)}td .sub{font:11px var(--mono);color:var(--muted);display:block;margin-top:3px}td .link{white-space:nowrap}
+.barline{display:grid;grid-template-columns:minmax(52px,1fr) minmax(60px,3fr) 110px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.track{background:#1a2a39;border-radius:3px;height:9px;position:relative}.track i{position:absolute;height:100%;border-radius:2px}.track:after{content:'';position:absolute;height:15px;top:-3px;left:50%;width:1px;background:#58687b}
+.barline b{font:600 14px var(--mono);text-align:right}.mono{font-family:var(--mono)}
+.text p,.event p,.dialogbody p{color:var(--sub);line-height:1.58;font-size:13px;margin-top:5px}
+.text h3{margin-top:15px}.text h3:first-child{margin-top:0}
+.event{display:grid;grid-template-columns:155px 1fr;gap:18px;padding:15px 0;border-top:1px solid var(--line)}.event:last-child{padding-bottom:0}
+.event h3{font-size:15px}.event time{overflow-wrap:anywhere;font:600 13px/1.6 var(--mono);color:var(--sub)}.event .row{gap:10px}
+.focus{border-left:3px solid var(--accent);padding-left:14px;background:#ffb65b06}
+#detail26{padding:0;width:min(620px,94vw);max-height:89vh;background:var(--card);color:#f1f5fb;border:1px solid #3a5168;border-radius:9px}
+#detail26::backdrop{background:#03070dc4}.dialogbody{padding:20px}.dialogbody .num{margin:12px 0}.dialogbody h2{overflow-wrap:anywhere}.dialogbody .kv b{font-size:13px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:11px;padding:14px 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.page{min-width:0}.printonly{display:none}
+@media(max-width:1080px){.kpis>div{padding:0 11px}.kpis{grid-template-columns:1.27fr 1fr .9fr 1.24fr .9fr}.wrap{padding:0 2.4vw}nav{gap:19px}.filters label{flex:1 1 42%}.filters label:nth-child(2){flex-basis:52%}}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 0}.kpis>div:nth-child(4){border-left:none}.split{grid-template-columns:1fr}article{padding:14px}.top{gap:9px}.logo b{font-size:16px}.title{gap:10px}#headerDate{font-size:10px}.choices .right{margin-left:0}nav{flex-wrap:wrap;gap:0 18px;padding:4px 0}nav button{padding:8px 0;font-size:13px}nav button:last-child{margin-left:0}}
+@media(max-width:620px){.wrap{padding:0 12px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 0}.kpis>div:nth-child(odd){border-left:none}.kpis>div:nth-child(4){border-left:1px solid var(--line)}.kpis>div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.num{font-size:clamp(16px,4.65vw,22px)}small{font-size:10px}.hint{font-size:11px}.top{gap:7px;padding:8px 0}.logo{margin-right:auto}.logo b{font-size:14px}.logo svg{width:24px;height:24px}#headerDate{width:100%;order:3;letter-spacing:.5px}.title{margin:13px 0}.filters label,.filters label:nth-child(2){flex-basis:100%;display:grid;grid-template-columns:70px 1fr}.filters{gap:8px;padding:10px}.filters select{width:100%}.choices{gap:6px}.choices .tiny{width:100%}.choices button,.segments button{padding:6px 9px}.coverage{gap:5px;padding:8px 10px}.coverage .right,.alert .right{margin-left:0}.barline{grid-template-columns:55px 1fr 89px;gap:7px}.barline b{font-size:12px}.event{grid-template-columns:1fr;gap:6px}.event time .hint{display:inline;margin-left:6px}.event h3{font-size:14px}article{padding:12px}.kv b{font-size:13px}.kv{font-size:12px}.statsline{gap:7px 14px}.legend{gap:10px}.top button,.download{font-size:11px;padding:5px 7px}.alert{font-size:12px}.dialogbody{padding:15px}.tag{font-size:10px}}
+@media(max-width:385px){.kpis>div{padding:0 7px}.segments button{font-size:12px;padding:6px}.top button,.download{font-size:10px}.logo{gap:4px}.logo b{font-size:13px}.title .row{gap:7px}.legend{gap:6px}.title h1{font-size:22px}}
+@media print{@page{size:A4 landscape;margin:9mm}#acervus-panel-26{--bg:#fff;--card:#fff;--line:#cbd3dc;--accent:#894900;--sub:#243547;--muted:#41556a;--good:#00604e;--bad:#9d1b32;--bench:#313d9d;background:#fff;color:#101923;font-size:12px;color-scheme:light}body,header,.alert,th,.focus{background:white!important}.alert,.alert b,.kv b,tfoot td{color:#172537}.wrap{padding:0}nav,.filters,.choices,.options,.segments,.download,button:not(.link),input,#tooltip26,dialog,.screenonly{display:none!important}.printonly{display:block}.page,.page[hidden],#acervus-panel-26 .page[hidden]{display:block!important}.page+.page{break-before:page}h2,h3{break-after:avoid}.split{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}.event,tr,.kv,.kpis,.barline,.text p{break-inside:avoid}.tbl{overflow:visible}table,td,th,td .sub{font-size:9px}th,td{padding:5px}article{padding:10px;margin-bottom:10px}#plot svg{max-height:280px}.title{margin:9px 0}.num{font-size:19px}.printonly{margin:8px 0}#selected26{color:#162539}.logo b{color:#945400}.link{color:#243547}}
+</style>
+<header><div class="wrap"><div class="top">
+<div class="logo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17v18M19 4v27M31 9v18"/><path stroke-width="7" d="M7 21v9M19 10v15M31 12v7"/></svg><b>ACERVUS</b></div>
+<div id="headerDate">MULTICHARTS &nbsp; · &nbsp; IBKR PAPER &nbsp; · &nbsp; USD</div>
+<!--download--><button id="print26" title="Imprimir el informe completo con los filtros actuales">Imprimir / PDF</button>
+</div></div></header>
+<main class="wrap">
+<div class="row title"><div><div class="row"><h1>Sistema de futuros</h1><span class="tag">PAPER</span></div>
+<p class="subtitle">Prueba de ejecución &nbsp; · &nbsp; 24 nov 2026 – 24 dic 2026 &nbsp; · &nbsp; 30 días transcurridos &nbsp; · &nbsp; UTC−4</p></div>
+<div class="segments" aria-label="Período por fecha de salida"><button data-period="all" class="on">Prueba completa</button><button data-period="11">Noviembre</button><button data-period="12">Diciembre</button></div></div>
+<div class="row choices"><span class="tiny">Tipo de salida</span><button data-mode="all" class="on">Todas</button><button data-mode="auto">Automáticas</button><button data-mode="manual">Manuales</button><button class="right" data-tab="audit">Ver conciliación ↗</button></div>
+<div class="options"><div class="filters">
+<label>Mercado<select id="market26"><option value="all">Todos</option><option value="ES">ES · S&amp;P 500</option><option value="NQ">NQ · Nasdaq-100</option><option value="YM">YM · Dow Jones</option><option value="RTY">RTY · Russell 2000</option><option value="NKD">NKD · Nikkei 225</option></select></label>
+<label>Estrategia<select id="strategy26"><option value="all">Todas</option></select></label>
+<label>Salida<select id="reason26"><option value="all">Cualquier motivo</option><option>Tiempo</option><option>Beneficio</option><option>Stop</option><option>Manual</option></select></label>
+<label>P&amp;L<select id="cost26"><option value="gross">Bruto</option><option value="net">Neto estimado</option></select></label>
+<button id="reset26">Restablecer</button></div>
+<div class="row coverage"><span class="tiny">Cobertura</span><span id="selected26" aria-live="polite"></span><button class="link right" data-tab="orders">Ver operaciones →</button></div></div>
+<p class="printonly" id="scope26"></p>
+<nav aria-label="Secciones del informe"><button data-tab="home" class="on">Cartera</button><button data-tab="metrics">Métricas</button><button data-tab="orders">Operaciones <span id="count26">14</span></button><button data-tab="groups">Estrategias y mercados</button><button data-tab="daily">Registro diario</button><button data-tab="incidents" class="hot">Incidencias</button><button data-tab="audit">Metodología</button></nav>
+<section class="page" id="home">
+<div class="row alert"><b>17 dic · 10:30 &nbsp;|&nbsp; Fallo de conexión con IB Gateway</b><span>Tras la actualización, la API seguía desconectada. Se rechazó el stop de ES. Conexión recuperada a las 10:32.</span><button class="link right" data-tab="incidents">Ver incidencia →</button></div>
+<div class="kpis" id="kpis26"></div>
+<article><div class="row between"><h2 id="plotTitle">P&amp;L acumulado y drawdown</h2><div class="legend"><span id="mainKey"></span><span id="compareKey"><i class="swatch compare"></i>Solo automáticas</span><span id="markKey"><i class="swatch mark"></i>Fallo de API</span><div class="segments mini"><button data-chart="sum" class="on">Acumulado</button><button data-chart="day">Diario</button></div></div></div>
+<div id="plot"></div><div class="statsline" id="plotStats"></div><p class="note">El P&amp;L se reconoce el día de venta. La curva excluye el valor flotante y las órdenes sin ejecución. Las fechas sin cierres mantienen el último acumulado.</p></article>
+<div id="homeExtra"></div></section>
+<section class="page" id="metrics" hidden></section>
+<section class="page" id="orders" hidden><article><div class="row between spacer"><h2>Operaciones cerradas</h2><input id="lookup26" type="search" placeholder="Buscar contrato, estrategia o ID" aria-label="Buscar operaciones" size="28"></div><div id="ledger26"></div><p class="note">Cada entrada fue una compra de un contrato. Selecciona el número de operación para consultar sus dos ejecuciones, el cálculo del P&amp;L y las incidencias relacionadas. La búsqueda se aplica solo a esta tabla.</p></article></section>
+<section class="page" id="groups" hidden></section><section class="page" id="daily" hidden></section><section class="page" id="incidents" hidden></section><section class="page" id="audit" hidden></section>
+<footer><span>ACERVUS CAPITAL &nbsp; · &nbsp; Investigación de inversiones &nbsp; · &nbsp; Simulación en Paper</span><span>Último cierre 24 dic 2026 &nbsp; · &nbsp; Registros revisados el 29 dic 2026 &nbsp; · &nbsp; USD</span></footer></main>
+<dialog id="detail26" aria-label="Detalle de operación"><div class="dialogbody"><div class="row between"><small id="detailNo"></small><button id="close26">Cerrar ×</button></div><div id="details26"></div></div></dialog>
+<script>
+(()=>{
+"use strict";
+const trades=[{"n":"01","c":"NQZ6","a":"NQ","m":20,"i":"24/11","o":"30/11","ti":"10:30:01","to":"10:30:02","buy":26387,"sell":26934.75,"pnl":10955,"str":"IM-VOL10-DOWX3","oid":"1222 → 1238","reason":"Beneficio","fee":4.48},{"n":"02","c":"RTYZ6","a":"RTY","m":50,"i":"25/11","o":"26/11","ti":"10:30:02","to":"10:30:01","buy":2652.1,"sell":2716.2,"pnl":3205,"str":"IM-KER10-LOWEFF","oid":"1226 → 1234","reason":"Tiempo","fee":4.48},{"n":"03","c":"NQZ6","a":"NQ","m":20,"i":"25/11","o":"26/11","ti":"10:30:02","to":"10:30:01","buy":25434.25,"sell":26227.5,"pnl":15865,"str":"IBR50-LAG8-9","oid":"1227 → 1233","reason":"Tiempo","fee":4.48},{"n":"04","c":"ESZ6","a":"ES","m":50,"i":"30/11","o":"03/12","ti":"10:30:02","to":"10:30:00","buy":7340.25,"sell":7356.5,"pnl":812.5,"str":"VAL5-HLMED-RANGE","oid":"1239 → 1248","reason":"Tiempo","fee":4.48},{"n":"05","c":"ESZ6","a":"ES","m":50,"i":"02/12","o":"07/12","ti":"10:30:00","to":"10:30:01","buy":7409,"sell":7268.25,"pnl":-7037.5,"str":"IM-SMA3-OPENREV","oid":"1243 → 1255","reason":"Tiempo","fee":4.48},{"n":"06","c":"NKDZ6","a":"NKD","m":5,"i":"02/12","o":"07/12","ti":"10:30:00","to":"10:30:01","buy":61035,"sell":59270,"pnl":-8825,"str":"IM-SMA3-OPENREV","oid":"1244 → 1257","reason":"Tiempo","fee":6.02},{"n":"07","c":"ESZ6","a":"ES","m":50,"i":"07/12","o":"14/12","ti":"10:30:01","to":"13:18:03","buy":7268.75,"sell":7017.5,"pnl":-12562.5,"str":"RSI2-X20-L3H6","oid":"1256 → 1280","reason":"Stop","fee":4.48},{"n":"08","c":"NQZ6","a":"NQ","m":20,"i":"08/12","o":"09/12","ti":"10:30:00","to":"10:30:00","buy":26582,"sell":26624.5,"pnl":850,"str":"IM-VOL10-DOWX3","oid":"1260 → 1265","reason":"Beneficio","fee":4.48},{"n":"09","c":"ESZ6","a":"ES","m":50,"i":"10/12","o":"14/12","ti":"10:30:00","to":"10:30:00","buy":7200.25,"sell":7090,"pnl":-5512.5,"str":"SUPERSMOOTHER21-HIGHSEQ","oid":"1267 → 1279","reason":"Tiempo","fee":4.48},{"n":"10","c":"ESZ6","a":"ES","m":50,"i":"10/12","o":"14/12","ti":"10:30:00","to":"10:30:00","buy":7201,"sell":7088.5,"pnl":-5625,"str":"VAL5-HLMED-RANGE","oid":"1269 → 1281","reason":"Tiempo","fee":4.48},{"n":"11","c":"YMZ6","a":"YM","m":5,"i":"11/12","o":"14/12","ti":"10:30:00","to":"10:30:00","buy":49091,"sell":49180,"pnl":445,"str":"IM-HURST20-DECLINE","oid":"1276 → 1282","reason":"Tiempo","fee":4.48},{"n":"12","c":"NQH7","a":"NQ","m":20,"i":"15/12","o":"16/12","ti":"10:30:00","to":"10:30:00","buy":26497.75,"sell":26368.75,"pnl":-2580,"str":"IBR50-LAG8-9","oid":"1284 → 1287","reason":"Tiempo","fee":4.48},{"n":"13","c":"ESH7","a":"ES","m":50,"i":"16/12","o":"24/12","ti":"10:30:00","to":"12:54:26","buy":6992.75,"sell":7490.25,"pnl":24875,"str":"VAL5-HLMED-RANGE","oid":"1288 → 2","reason":"Manual","fee":4.48},{"n":"14","c":"YMH7","a":"YM","m":5,"i":"16/12","o":"24/12","ti":"10:30:00","to":"13:29:36","buy":48086,"sell":50904,"pnl":14090,"str":"IM-HURST20-DECLINE","oid":"1289 → 3","reason":"Manual","fee":4.48}],events=[["26/11","23:26","Conciliación","NQZ6","Cambio del costo medio","Tras la primera venta, el costo medio del contrato restante pasó de 25.910,737 a 25.434,362 sin otra ejecución visible. Las dos ventas de noviembre suman +USD 26.820 brutos por precios ejecutados. El historial suma +USD 36.338,54, una diferencia de USD 9.518,54 frente al bruto.","01,03"],["27/11","14:17","Rechazo","NQZ6","Stop de venta rechazado","MultiCharts registró el rechazo de la orden 1236 a 22.439,25. El stop anterior, orden 1232, quedó cancelado. La posición siguió abierta hasta la venta del 30 de noviembre.","01"],["30/11","18:01","Rechazo","ESZ6","Rechazo tras la cancelación del stop","La orden 1240 de venta a 6.831,75 quedó cancelada. La 1241 al mismo nivel fue rechazada, sin ejecución. La posición se cerró por tiempo el 3 de diciembre.","04"],["07/12","10:30","Conciliación","ESZ6","Una venta y una compra en el mismo segundo","La venta 1255 a 7.268,25 precedió a la compra 1256 a 7.268,75. El saldo agregado se mantuvo en un contrato. Separar las dos estrategias permite reconocer la pérdida de USD 7.037,50 de la primera.","05,07"],["14/12","13:18","Operación","ESZ6","Ejecución del stop de ES","La orden 1280 se ejecutó a 7.017,50. Fue la mayor pérdida individual de la prueba, −USD 12.562,50. Otras dos salidas por tiempo en ES y una en YM dejaron la jornada en −USD 23.255.","07,09,10,11"],["15/12","10:00","Operación","Z6 → H7","Cambio de vencimiento","Las 14 estrategias y las posiciones del bróker figuraban en cero antes de la primera compra de marzo. El primer contrato H7 se compró a las 10:30 en Nasdaq-100.","12"],["16/12","18:01–18:02","Protección","YMH7 · ESH7","Cancelación de los stops diarios","Los stops DAY de YM a 46.882 y de ES a 6.534,00 quedaron cancelados al finalizar su vigencia. Ambas posiciones seguían abiertas. La cancelación por sí sola no indica un fallo.","13,14"],["17/12","10:30","Rechazo","ESH7 · YMH7","IB Gateway sin conexión con MultiCharts en la apertura","El perfil de IBKR estaba desconectado. MultiCharts registró cinco mensajes de bloqueo y un único stop de venta rechazado de ESH7 a 6.534,00. La conexión volvió a las 10:32. A las 10:34 seguían abiertos ES y YM, sin nuevas órdenes visibles.","13,14"],["18/12","12:55","Protección","ESH7 · YMH7","Sin reemplazos visibles en Orders","ES y YM seguían largos. Con los parámetros de referencia, las salidas por tiempo correspondían al 17 en YM y al 18 en ES. Son fechas teóricas. El resultado utiliza las ventas efectivas del día 24.","13,14"],["23/12","12:42","Protección","ESH7 · YMH7","Seguimiento de la incidencia","El indicador de IB aparecía conectado. La última orden visible seguía siendo el stop rechazado el día 17. La pantalla no permite confirmar protección adicional directamente en el bróker.","13,14"],["24/12","10:30","Rechazo","RTYH7","Compra de Russell 2000 rechazada","La estrategia IM-KER10-LOWEFF generó una compra de un contrato. La orden fue rechazada sin ejecución. Queda fuera de los 14 trades y del P&L. La causa no está confirmada.",""],["24/12","12:54–13:29","Manual","ESH7 · YMH7","Dos ventas manuales al cierre de la prueba","A las 12:54:26 se vendió ES a 7.490,25 y a las 13:29:36 se vendió YM a 50.904. Juntas aportaron +USD 38.965 brutos. A las 13:30, las 14 estrategias y el bróker mostraban saldo cero en estos futuros.","13,14"]];
+const root=document.getElementById("acervus-panel-26"),$=id=>root.querySelector("#"+id),qa=s=>Array.from(root.querySelectorAll(s));
+const st={period:"all",mode:"all",market:"all",strategy:"all",reason:"all",cost:"gross",tab:"home",chart:"sum",sort:"n",dir:1,filter:"all"};
+const dates=Array.from({length:31},(_,i)=>i<7?(24+i)+"/11":String(i-6).padStart(2,"0")+"/12");
+const d=x=>dates.indexOf(x),end=t=>Number(t.oid.split(" → ")[1]),dur=t=>d(t.o)-d(t.i),manual=t=>t.reason==="Manual",names={NQ:"Nasdaq-100",ES:"S&P 500",RTY:"Russell 2000",YM:"Dow Jones",NKD:"Nikkei 225"};
+const money=(v,k=2)=>v==null||!Number.isFinite(v)?"—":Math.abs(v).toLocaleString("de-DE",{minimumFractionDigits:k,maximumFractionDigits:k});
+const fmt=(v,k=2)=>v==null?"—":(v<0?"−":"")+money(v,k),sign=(v,k=2)=>v==null?"—":(v>0?"+":"")+fmt(v,k),pc=(v,k=1)=>v==null?"—":fmt(100*v,k)+" %";
+const color=v=>v>0?"pos":v<0?"neg":"",cash=v=>'<span class="'+color(v)+'">'+sign(v)+'</span>', net=()=>st.cost==="net",basis=()=>net()?"Neto estimado":"Bruto";
+const sum=(xs,f=x=>x)=>xs.reduce((a,x)=>a+f(x),0),val=t=>Math.round((t.pnl-(net()?t.fee:0))*100)/100,amount=xs=>sum(xs,t=>Math.round(val(t)*100))/100,ratio=(a,b)=>b?a/b:null,mean=xs=>ratio(sum(xs),xs.length);
+function median(xs){let l=xs.length,a=xs.slice().sort((a,b)=>a-b);return l?(a[(l-1)>>1]+a[l>>1])/2:null}
+function ordered(xs){return xs.slice().sort((a,b)=>d(a.o)-d(b.o)||a.to.localeCompare(b.to)||end(a)-end(b))}
+function longest(xs,positive){let n=0,max=0;for(let v of xs){n=(positive?v>0:v<0)?n+1:0;max=Math.max(max,n)}return max}
+function select(){return trades.filter(t=>(st.period==="all"||t.o.endsWith("/"+st.period))&&(st.market==="all"||st.market===t.a)&&(st.strategy==="all"||st.strategy===t.str)&&(st.mode==="all"||manual(t)===(st.mode==="manual"))&&(st.reason==="all"||t.reason===st.reason))}
+function range(){return dates.filter(x=>st.period==="all"||x.endsWith("/"+st.period))}
+function series(xs,days=range()){
+let eq=0,peak=0;
+return days.map(date=>{let outs=ordered(xs.filter(t=>t.o===date)),ins=xs.filter(t=>t.i===date),open=xs.filter(t=>d(t.i)<=d(date)&&d(t.o)>d(date)),pnl=amount(outs);
+eq=Math.round((eq+pnl)*100)/100;peak=Math.max(peak,eq);return {date,ins,outs,open,pnl,eq,dd:Math.round((eq-peak)*100)/100,peak}})}
+function stats(xs){
+let n=xs.length,vs=ordered(xs).map(val),days=series(xs),active=days.filter(z=>z.outs.length),ds=active.map(z=>z.pnl),wins=vs.filter(x=>x>0),losses=vs.filter(x=>x<0),wp=sum(wins),lp=sum(losses),win=mean(wins),loss=mean(losses),avg=mean(vs),total=amount(xs),costs=sum(xs,t=>Math.round(t.fee*100))/100;
+let valley=days.reduce((a,b)=>a.dd<=b.dd?a:b),peak=days.find(z=>z.eq===valley.peak&&d(z.date)<=d(valley.date)),max=days[days.length-1].peak,last=days.at(-1),bestday=active.slice().sort((a,b)=>b.pnl-a.pnl)[0],worstday=active.slice().sort((a,b)=>a.pnl-b.pnl)[0];
+let nights=days.filter(z=>z.date!=="24/12").map(z=>z.open.length),durations=xs.map(dur);
+return {n,vs,days,active,ds,wins,losses,wp,lp,win,loss,avg,total,costs,median:median(vs),hit:ratio(wins.length,n),pf:ratio(wp,-lp),pay:win&&loss?win/-loss:null,be:win&&loss?-loss/(win-loss):null,sd:n>1?Math.sqrt(sum(vs,x=>(x-avg)**2)/(n-1)):null,dd:valley.dd,valley,peak,max,last,bestday,worstday,nights,durations,best:n?Math.max(...vs):null,worst:n?Math.min(...vs):null}}
+const card=(a,b,c)=>'<div><small>'+a+'</small><div class="num">'+b+'</div><span class="hint">'+c+'</span></div>',kv=(a,b)=>'<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>',panel=(title,rows,foot="")=>'<article><h2>'+title+'</h2>'+rows.map(x=>kv(...x)).join("")+(foot?'<p class="note">'+foot+'</p>':"")+'</article>';
+const statLine=(a,b)=>'<span>'+a+' <b>'+b+'</b></span>',idlink=x=>'<button class="link" data-id="'+x+'">#'+x+'</button>',linkset=xs=>xs.map(t=>idlink(t.n)).join(" · ");
+function table(head,rows,foot=""){return '<div class="tbl"><table><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody>'+foot+'</table></div>'}
+function group(xs,f){let map=new Map;for(let t of xs){let k=f(t);if(!map.has(k))map.set(k,[]);map.get(k).push(t)}return [...map.entries()].sort((a,b)=>amount(b[1])-amount(a[1]))}
+function bars(xs,f,by){let g=group(xs,f),mx=Math.max(...g.map(z=>Math.abs(amount(z[1]))),1);return g.map(([k,a])=>{let v=amount(a),w=Math.abs(v)/mx*49.8;return '<div class="barline"><button class="link" data-'+by+'="'+k+'">'+k+'</button><div class="track" aria-hidden="true"><i style="background:var(--'+(v<0?"bad":"good")+');width:'+w+'%;left:'+(v<0?50-w:50)+'%"></i></div><b>'+cash(v)+'</b></div>'}).join("")}
+function overview(xs,s){
+let a=xs.filter(t=>!manual(t)),m=xs.filter(manual),valid=s.n>0,span=s.dd?(s.peak?s.peak.date:"Inicio")+" → "+s.valley.date:"Sin retroceso";
+$("kpis26").innerHTML=card("P&L "+basis()+" · USD",cash(valid?s.total:null),valid?"Media "+sign(s.avg)+" por trade":"Sin operaciones")+card("Acierto",pc(s.hit,2),s.wins.length+" ganadoras · "+s.losses.length+" perdedoras")+card("Profit factor",fmt(s.pf,3),s.losses.length?"Ganancia / pérdida":"Sin pérdidas")+card("Drawdown máx. · USD",cash(valid?s.dd:null),valid?span:"Sin datos")+card("Operaciones",s.n,a.length+" automáticas · "+m.length+" manuales");
+$("plotStats").innerHTML=valid?statLine("Automáticas",cash(amount(a)))+statLine("Manuales",cash(amount(m)))+statLine("Máximo acumulado",cash(s.max))+statLine("Mínimo acumulado",cash(Math.min(0,...s.days.map(z=>z.eq))))+statLine("Distancia al máximo",cash(s.last.dd))+statLine("Días con cierres",s.active.length):"Sin cierres para esta selección. Ajusta los filtros o pulsa Restablecer.";
+$("homeExtra").innerHTML=(valid?'<div class="split">'+panel("Resultado por tipo de salida",[[a.length+" salidas automáticas",cash(amount(a))],[m.length+" salidas manuales",cash(amount(m))],["P&L "+basis().toLowerCase()+" · USD",cash(s.total)]],(a.length&&m.length&&amount(a)<0&&s.total>0?"Las ventas manuales cambiaron el signo del resultado. ":"")+"El subtotal automático incluye únicamente operaciones con salida automática. No estima cómo habría cerrado el sistema sin incidencias.")+'<article><h2>Aporte por mercado · USD</h2>'+bars(xs,t=>t.a,"pickmarket")+'</article></div>':"")+
+'<article class="text"><div class="row between"><h2>Prueba completa · 24 de noviembre al 24 de diciembre</h2><button class="link" data-tab="incidents">Seguimiento operativo →</button></div><p>El 3 de diciembre el P&L bruto acumulado alcanzó +USD 30.837,50. Al 16 de diciembre registraba −USD 10.010. ES y YM continuaron abiertos durante la incidencia del día 17. Sus ventas manuales del 24 aportaron +USD 38.965 y el resultado bruto final quedó en +USD 28.955.</p><p>Al corte de las 13:30 del 24 de diciembre, las 14 estrategias y el bróker mostraban cero contratos en los cinco mercados. Las órdenes rechazadas quedan fuera del P&L.</p></article>';
+}
+function metrics(xs,s){
+if(!s.n)return empty();
+const f=s.days.find(z=>z.eq===s.max),vs=s.vs,ds=s.ds,ns=s.nights,dd=s.dd,x=s.durations,day=z=>z.date+" · "+cash(z.pnl),ym=xs.filter(manual),win=s.wins.length,loss=s.losses.length,tot=s.total,fees=s.costs,raw=sum(xs,t=>t.pnl);
+return '<div class="split">'+panel("Resultado · USD",[
+["P&L bruto",cash(raw)],["Costos estimados de ida y vuelta",fmt(-fees)],["Neto estimado",cash(raw-fees)],["Suma de ganancias",cash(s.wp)],["Suma de pérdidas",cash(s.lp)],["P&L medio por trade",cash(s.avg)],["Mediana por trade",cash(s.median)],["Desviación estándar muestral",fmt(s.sd)],["Resultado sin la mejor operación",s.n>1?cash(tot-s.best):"—"]])+
+panel("Calidad de los cierres",[
+["Ganadoras / perdedoras / neutras",win+" / "+loss+" / "+(s.n-win-loss)],["Tasa de acierto",pc(s.hit,2)],["Profit factor",fmt(s.pf,4)],["Ganancia media",cash(s.win)],["Pérdida media",cash(s.loss)],["Ganancia media / pérdida media absoluta",fmt(s.pay,4)],["Acierto de equilibrio",pc(s.be,2)],["Mejor trade",idlink(xs.find(t=>val(t)===s.best).n)+" · "+cash(s.best)],["Peor trade",idlink(xs.find(t=>val(t)===s.worst).n)+" · "+cash(s.worst)]])+
+panel("Drawdown sobre cierres diarios",[
+["Pico previo al mayor retroceso",dd?(s.peak?s.peak.date:"Inicio")+" · "+cash(s.valley.peak):"—"],["Valle del retroceso",dd?s.valley.date+" · "+cash(s.valley.eq):"—"],["Drawdown máximo",cash(dd)],["Días del pico al valle",dd?d(s.valley.date)-d(s.peak?s.peak.date:s.days[0].date):"—"],["Máximo acumulado",cash(s.max)],["Distancia final al máximo",cash(s.last.dd)],["Recuperación del mayor retroceso al cierre",dd?pc(Math.min(1,(tot-s.valley.eq)/-dd),2):"—"],["Factor de recuperación",fmt(ratio(tot,-dd),4)],["Días desde el último máximo",s.last.dd?d(s.last.date)-d(f?f.date:s.days[0].date):0]],"El factor divide el P&L por el valor absoluto del drawdown máximo. El retroceso se calcula al final de cada fecha, sin flotante.")+
+panel("Resultados por fecha de salida",[
+["Fechas con cierres",ds.length],["Fechas positivas / negativas",ds.filter(z=>z>0).length+" / "+ds.filter(z=>z<0).length],["Fechas positivas sobre días con cierres",pc(ratio(ds.filter(z=>z>0).length,ds.length),2)],["Media por día con cierres",cash(mean(ds))],["Mejor fecha",day(s.bestday)],["Peor fecha",day(s.worstday)],["Racha máxima de fechas positivas",longest(ds,true)],["Racha máxima de fechas negativas",longest(ds,false)],["Operaciones por fecha con cierres",fmt(s.n/ds.length)]],"Las rachas diarias usan solo fechas con salidas. Sábados, domingos y días sin cierres no interrumpen la secuencia.")+
+panel("Duración y exposición",[
+["Duración media / mediana en días",fmt(mean(x))+" / "+fmt(median(x))],["Duración mínima / máxima en días",Math.min(...x)+" / "+Math.max(...x)],["Noches con exposición",ns.filter(Boolean).length+" de "+ns.length],["Porcentaje de noches con posición",pc(ratio(ns.filter(Boolean).length,ns.length),2)],["Contratos por noche, en promedio",fmt(mean(ns))],["Máximo simultáneo al cierre",Math.max(...ns)],["Contratos-noche",sum(ns)],["Fechas distintas de entrada",new Set(xs.map(t=>t.i)).size]],"Se cuentan las noches calendario dentro del período elegido para las operaciones seleccionadas. La duración de cada trade abarca desde la compra hasta la venta.")+
+panel("Ejecución y concentración",[
+["Mercados / estrategias con cierres",new Set(xs.map(t=>t.a)).size+" / "+new Set(xs.map(t=>t.str)).size],["Ejecuciones de compra y venta",2*s.n],["Salidas automáticas",s.n-ym.length],["Salidas manuales",ym.length],["Peso de la mejor en las ganancias",pc(ratio(Math.max(0,s.best),s.wp),2)],["Peso de la peor en las pérdidas",pc(ratio(Math.min(0,s.worst),s.lp),2)],["Racha máxima de trades ganadores",longest(vs,true)],["Racha máxima de trades perdedores",longest(vs,false)]],"Orden por fecha y hora de salida. Para cierres en el mismo segundo se usa el ID de venta ascendente. El 14/12, otra secuencia podría cambiar la racha perdedora de 2 a 4 en la prueba completa.")+'</div>'+
+'<article class="text"><h2>Cómo leer la selección</h2><p>La selección usa el mes de salida y comienza con un P&L acumulado de cero. Los indicadores monetarios y las tasas usan el P&L '+basis().toLowerCase()+' salvo las filas que identifican otra base. La raya indica una razón sin denominador válido o una muestra insuficiente. La tasa de equilibrio divide la pérdida media absoluta entre la suma de esa pérdida y la ganancia media.</p></article>';
+}
+function draw(){
+const plot=$("plot"),xs=select(),data=series(xs),auto=series(xs.filter(t=>!manual(t))),N=data.length,day=st.chart==="day",compare=!day&&xs.some(manual)&&st.mode==="all"&&st.reason==="all",idx=data.findIndex(z=>z.date==="17/12");
+$("plotTitle").textContent=day?"P&L por día y drawdown":"P&L acumulado y drawdown";
+$("mainKey").innerHTML=day?"Ganancias / pérdidas":'<i class="swatch"></i>Selección';
+$("compareKey").hidden=!compare;$("markKey").hidden=idx<0;
+if(!xs.length){plot.onpointermove=plot.onpointerdown=plot.onpointerleave=null;plot.innerHTML='<p class="note">No se encontraron operaciones.</p>';return}
+const W=Math.max(228,plot.clientWidth||750),small=W<520,H=small?308:370,L=small?48:72,R=W-(small?14:27),T=32,B=small?182:224,T2=B+33,B2=H-34,pad=day?(R-L)/N/2:4,X=i=>L+pad+i*(R-L-pad*2)/(N-1);
+let values=data.map(z=>day?z.pnl:z.eq).concat(compare?auto.map(z=>z.eq):[]),mn=Math.min(0,...values),mx=Math.max(0,...values),worst=Math.min(0,...data.map(z=>z.dd),...((compare&&auto.map(z=>z.dd))||[]));
+function scale(a,b,k){const raw=(b-a||1)/k,base=10**Math.floor(Math.log10(raw)),step=[1,1.5,2,2.5,3,4,5,6,8,10].map(x=>x*base).find(x=>x>=raw)||raw;return [Math.floor(a/step)*step,Math.ceil(b/step)*step,step]}
+let [min,max,step]=scale(mn,mx,5);if(!max&&!min)max=1;
+let [low,,inc]=scale(worst,0,2);if(!low){low=-1;inc=1}
+const Y=v=>B-4-(B-T-8)*(v-min)/(max-min),D=v=>T2+2+(B2-T2-4)*v/low;
+const line=(x,y,x2,y2,c="var(--line)",dash="",extra="")=>'<line x1="'+x+'" x2="'+x2+'" y1="'+y+'" y2="'+y2+'" stroke="'+c+'" '+(dash?'stroke-dasharray="'+dash+'" ':"")+extra+'/>',txt=(x,y,t,align="start",c="var(--muted)")=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+align+'">'+t+'</text>',axis=v=>(v<0?"−":"")+(Math.abs(v)>=1000?money(v/1000,Math.abs(v)%1000?1:0)+"k":money(v,Math.abs(v)%1?1:0));
+let out='<svg role="img" aria-label="Evolución de resultados en USD y retroceso acumulado por fecha. Las cifras se consultan en Registro diario." viewBox="0 0 '+W+' '+H+'" style="font:11px var(--mono)"><defs><linearGradient id="ddfill26" x2="0" y2="1"><stop offset="0%" stop-color="var(--bad)" stop-opacity=".025"/><stop offset="100%" stop-color="var(--bad)" stop-opacity=".25"/></linearGradient></defs>';
+out+=txt(L,16,(day&&W>=345?"P&L diario":"P&L")+" · USD")+txt(L,T2-9,"Drawdown · USD");
+let ticks=Math.min(N-1,Math.max(2,Math.floor((R-L)/(small?65:90))));
+for(let i=0;i<=ticks;i++){let k=Math.round(i*(N-1)/ticks),x=X(k);out+=line(x,T,x,B,"var(--line)","2 4")+line(x,T2,x,B2,"var(--line)","2 4")+txt(x,H-12,data[k].date,i===ticks?"end":i?"middle":"start")}
+for(let j=min;j<=max+.001;j+=step)out+=line(L,Y(j),R,Y(j),Math.abs(j)<.001?"#526477":"var(--line)")+txt(L-7,Y(j)+4,axis(j),"end");
+for(let j=0;j>=low-.001;j-=inc)out+=line(L,D(j),R,D(j))+txt(L-7,D(j)+4,axis(j),"end");
+const path=(a,key,fy)=>"M"+X(0)+" "+fy(a[0][key])+a.slice(1).map((z,i)=>" H"+X(i+1)+" V"+fy(z[key])).join("");
+const trace=(pts,c,dash="")=>'<path d="'+pts+'" stroke="'+c+'" fill="none" stroke-width="1.85" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+if(day){let bw=Math.max(3,Math.min(33,(R-L)/N*.63));data.forEach((z,i)=>{if(z.pnl)out+='<rect x="'+(X(i)-bw/2)+'" y="'+Math.min(Y(0),Y(z.pnl))+'" width="'+bw+'" height="'+Math.abs(Y(z.pnl)-Y(0))+'" rx="1.5" fill="var(--'+(z.pnl>0?"good":"bad")+')"/>'})}
+else{out+=trace(path(data,"eq",Y),"var(--good)");if(compare)out+=trace(path(auto,"eq",Y),"var(--bench)","5 5");
+data.forEach((z,i)=>{if(z.outs.length||i===N-1)out+='<circle cx="'+X(i)+'" cy="'+Y(z.eq)+'" r="3.1" fill="var(--good)"/>'})}
+const ddpath=path(data,"dd",D);out+='<path d="'+ddpath+' L'+X(N-1)+' '+D(0)+' H'+X(0)+' Z" fill="url(#ddfill26)"/>'+trace(ddpath,"var(--bad)");
+if(compare)out+=trace(path(auto,"dd",D),"var(--bench)","4 4");
+if(idx>=0){let x=X(idx);out+=line(x,T-7,x,B,"var(--accent)","4 4")+line(x,T2,x,B2,"var(--accent)","4 4")+txt(Math.min(R,x+20),16,W<345?"API":small?"17/12 · API":"17 DIC · IB GATEWAY","end","var(--accent)")}
+out+=line(L,T,L,B2,"var(--sub)","3 3",'id="hair26" visibility="hidden"')+'</svg><div id="tooltip26" role="tooltip" hidden></div>';
+plot.innerHTML=out;
+const tip=$("tooltip26"),hair=$("hair26");
+function show(e){
+const r=plot.getBoundingClientRect(),pos=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(N-1,Math.round((pos-X(0))/(X(1)-X(0))))),z=data[i];
+hair.setAttribute("x1",X(i));hair.setAttribute("x2",X(i));hair.setAttribute("visibility","visible");
+tip.innerHTML='<b>'+z.date+'/2026</b> · '+z.outs.length+' cierre'+(z.outs.length===1?"":"s")+'<div>Diario '+cash(z.pnl)+'</div><div>Acumulado '+cash(z.eq)+'</div>'+(compare?'<div>Automáticas <span class="bench">'+sign(auto[i].eq)+'</span></div>':"")+'<div>Drawdown '+cash(z.dd)+'</div>'+(i===idx?'<div class="gold">Fallo de API · 10:30</div>':"");
+tip.hidden=false;tip.style.top="36px";tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,X(i)+(X(i)>W*.54?-tip.offsetWidth-10:10)))+"px"}
+plot.onpointermove=show;plot.onpointerdown=show;plot.onpointerleave=()=>{tip.hidden=true;hair.setAttribute("visibility","hidden")};
+}
+function empty(){return '<article><h2>Sin operaciones para esta selección</h2><p class="note">Revisa los filtros o pulsa Restablecer para volver a las 14 operaciones.</p></article>'}
+function ledger(xs){
+const q=$("lookup26").value.toLowerCase().trim(),a=xs.filter(t=>[t.n,t.oid,t.c,t.str,t.reason,t.i,t.o].join(" ").toLowerCase().includes(q));
+const sortval=t=>({i:d(t.i),o:d(t.o),days:dur(t),result:val(t)})[st.sort]??t[st.sort];
+a.sort((a,b)=>{let l=sortval(a),r=sortval(b);return st.dir*(typeof l==="number"?l-r:l.localeCompare(r))||Number(a.n)-Number(b.n)});
+let headers=[["n","N.º"],["c","Contrato"],["str","Estrategia"],["i","Entrada"],["buy","Compra"],["o","Salida"],["sell","Venta"],["days","Días"],["reason","Motivo"],["result","P&L · USD"]].map(([k,v])=>'<button class="link" data-sort="'+k+'">'+v+(st.sort===k?(st.dir===1?" ↑":" ↓"):"")+'</button>');
+let rows=a.map(t=>[idlink(t.n),t.c,t.str+'<span class="sub">ID '+t.oid+'</span>',t.i+'<span class="sub">'+t.ti+'</span>',fmt(t.buy),t.o+'<span class="sub">'+t.to+'</span>',fmt(t.sell),dur(t),manual(t)?'<span class="gold">Manual</span>':t.reason,cash(val(t))]);
+$("ledger26").innerHTML=a.length?table(headers,rows,'<tfoot><tr><td colspan="9">'+a.length+' operaciones · '+basis()+'</td><td>'+cash(amount(a))+'</td></tr></tfoot>'):empty()
+}
+function groups(xs){
+if(!xs.length)return empty();
+function view(title,f,what){
+let data=group(xs,f).map(([key,a])=>{let s=stats(a);return [what?'<button class="link" data-'+what+'="'+key+'">'+key+(what==="pickmarket"?" · "+names[key]:"")+'</button>':key,s.n,s.wins.length+" / "+s.losses.length,pc(s.hit),fmt(s.pf,2),cash(s.avg),fmt(mean(s.durations),1),cash(s.dd),cash(s.total)]});
+return '<article><h2>'+title+'</h2>'+table(["Grupo","Trades","G / P","Acierto","Profit factor","Media · USD","Días prom.","DD máx. · USD","P&L · USD"],data)+'</article>'}
+return view("Estrategias con operaciones",t=>t.str,"pickstrategy")+view("Mercados",t=>t.a,"pickmarket")+view("Motivo de salida",t=>t.reason,"pickreason")+view("Vencimientos",t=>t.c.endsWith("Z6")?"Z6 · Diciembre 2026":"H7 · Marzo 2027")+view("Mes de salida",t=>t.o.endsWith("11")?"Noviembre":"Diciembre")+'<p class="note spacer">G / P indica ganadoras y perdedoras. El drawdown se calcula por grupo al cierre de cada fecha. El profit factor queda sin valor cuando no hay pérdidas. Selecciona una estrategia, un mercado o un motivo para consultar sus trades.</p>'
+}
+function daily(xs,s){
+let list=s.days.map(z=>{let marks=events.filter(e=>e[0]===z.date);return [z.date,linkset(z.ins)||"—",linkset(z.outs)||"—",z.open.length?z.open.map(t=>t.a).join(" · "):"0",z.outs.length?cash(z.pnl):"—",cash(z.eq),cash(z.dd),marks.length?'<button class="link" data-event="'+events.indexOf(marks[0])+'">'+[...new Set(marks.map(e=>e[2]))].join(" · ")+'</button>':"—"]});
+return '<article><h2>Seguimiento diario · '+basis()+' en USD</h2><p class="hint spacer">Cada fila corresponde a una fecha calendario de 2026. Las entradas y salidas enlazan a sus ejecuciones. La columna de posiciones muestra los contratos que siguieron abiertos al cierre. Los eventos corresponden al sistema completo.</p>'+table(["Fecha","Entradas","Salidas","Al cierre","P&L del día","Acumulado","Drawdown","Eventos"],list)+'<p class="note">La raya en P&L del día indica que no hubo cierres en la selección. El mes se asigna por fecha de venta. Las posiciones que finalizan fuera del mes seleccionado se excluyen de esa vista.</p></article>'
+}
+function info(id){
+const t=trades.find(t=>t.n===id),relevant=events.filter(e=>e[6].split(",").includes(t.n));
+$("detailNo").textContent="Operación "+t.n+" · "+t.c+" · "+names[t.a];
+$("details26").innerHTML='<h2>'+t.str+'</h2><div class="num">'+cash(val(t))+' <span class="muted">USD · '+basis()+'</span></div>'+
+kv("Compra · "+t.i+"/2026 · "+t.ti,fmt(t.buy))+kv("Venta · "+t.o+"/2026 · "+t.to,fmt(t.sell))+kv("Broker Order ID · entrada → salida",t.oid)+kv("Posición y duración","1 largo · "+dur(t)+" días")+kv("Salida",manual(t)?"Manual":"Automática · "+t.reason)+kv("Variación en puntos × USD por punto",sign(t.sell-t.buy)+" × "+t.m)+kv("P&L bruto",cash(t.pnl))+kv("Costos estimados",fmt(-t.fee))+kv("Neto estimado",cash(t.pnl-t.fee))+
+(relevant.length?'<h3 class="spacer" style="margin-top:16px">Seguimiento</h3>'+relevant.map(e=>'<p><button data-event="'+events.indexOf(e)+'" class="link">'+e[0]+' · '+e[4]+' →</button></p>').join(""):"");
+if(!$("detail26").open)$("detail26").showModal();
+}
+function incidents(){
+let rows=events.map((e,i)=>{let [date,time,kind,c,title,desc,refs]=e;
+if(st.filter!=="all"&&st.filter!==kind)return "";
+return '<div id="event26-'+i+'" class="event '+(i===7?"focus":"")+'"><time>'+date+'/2026 <span class="hint">'+time+'</span></time><div><div class="row"><span class="tiny '+(kind==="Rechazo"?"neg":"")+'">'+kind+'</span><span class="mono muted">'+c+'</span>'+(refs?refs.split(",").map(idlink).join(" "):"")+'</div><h3>'+title+'</h3><p>'+desc+'</p></div></div>'}).join("");
+let log=[
+["16 dic · 18:01–18:02","Vencen los stops diarios","Los stops DAY de YM en 46.882 y de ES en 6.534,00 aparecen cancelados. Ambas posiciones quedan abiertas con un contrato largo cada una."],
+["17 dic · 09:37:16","Gateway conectado al servidor, sin enlace visible con MultiCharts","La hora exacta de la actualización no consta en los registros. Gateway no mostraba al cliente de la API y el perfil de MultiCharts aparecía en ámbar."],
+["17 dic · 10:30","El sistema intenta actuar con el perfil desconectado","Los registros muestran cinco mensajes de acción impedida. Orders permite identificar una sola orden rechazada, un stop de venta de 1 ESH7 a 6.534,00, con Broker Order ID −1 y cero contratos ejecutados. No consta una orden nueva de YM. Los mensajes no permiten contar cuántas órdenes distintas faltaron."],
+["17 dic · 10:32","Se recupera la conexión de la API","La nueva instalación de IB Gateway utilizaba una configuración de API distinta de la que esperaba MultiCharts. Tras corregir el puerto y los permisos, el cliente volvió a conectarse y MultiCharts pasó a verde."],
+["17 dic · 10:34","Las posiciones coinciden, sin reenvío visible","El bróker y las estrategias mantenían +1 ESH7 y +1 YMH7. No se reenviaron órdenes manualmente ni se reiniciaron las estrategias. Los avisos posteriores sobre datos, sesión simultánea y símbolos no permiten determinar otro impacto."],
+["18–23 dic","Se revisan las posiciones pendientes","El 18 a las 12:55 seguían abiertas ambas posiciones, sin stops de reemplazo visibles en Orders. El 23 a las 12:42 el perfil estaba conectado y la última orden visible seguía siendo el rechazo del 17. Falta confirmar si existía protección adicional en IBKR."],
+["24 dic · 12:54–13:29","Ventas manuales de ES y YM","Los parámetros de referencia apuntaban a salidas por tiempo de YM el 17 y de ES el 18, a las 10:30. No constan ejecuciones en esos horarios. El P&L se calcula con las ventas del 24. El efecto económico atribuible al fallo sigue sin determinarse."]];
+return '<article class="text"><div class="row between spacer"><h2>17 de diciembre · Incidencia de IB Gateway</h2><span class="tag">APERTURA · UTC−4</span></div><p class="spacer">La actualización de IB Gateway retrasó la puesta en marcha, según el responsable de la prueba. El perfil seguía desconectado cuando MultiCharts intentó enviar las órdenes de apertura. El enlace volvió dos minutos después de la señal, sin evidencia de que las órdenes pendientes se enviaran automáticamente.</p>'+
+log.map((e,i)=>'<div class="event '+(i===2?"focus":"")+'"><time>'+e[0]+'</time><div><h3>'+e[1]+'</h3><p>'+e[2]+'</p></div></div>').join("")+
+'<div class="statsline">'+statLine("Operaciones relacionadas",idlink("13")+" · "+idlink("14"))+statLine("Mensajes de bloqueo","5")+statLine("Orden rechazada identificada","1")+statLine("Contratos ejecutados por esa orden","0")+'</div></article>'+
+'<article><h2>Control de órdenes · Prueba completa</h2><div class="statsline">'+statLine("Registros","58")+statLine("Ejecutadas","28")+statLine("Canceladas","26")+statLine("Rechazadas","4")+'</div><p class="note">Las 28 ejecuciones incluyen 14 compras y 14 ventas. Las cancelaciones incluyen stops diarios que vencieron. Los rechazos representan el 6,90 % de los registros. Este porcentaje no mide las señales omitidas durante una desconexión.</p></article>'+
+'<article><div class="row between spacer"><h2>Bitácora del sistema · 24 nov – 24 dic</h2><div class="segments mini">'+[["all","Todos"],["Rechazo","Rechazos"],["Protección","Protección"],["Conciliación","Conciliación"]].map(([k,v])=>'<button data-filter="'+k+'" class="'+(k===st.filter?"on":"")+'" aria-pressed="'+(k===st.filter)+'">'+v+'</button>').join("")+'</div></div><p class="hint spacer">La bitácora se mantiene completa al filtrar los trades. Identifica por separado los rechazos, las revisiones y las intervenciones manuales.</p>'+rows+'</article>'+
+'<article class="text"><h2>Controles propuestos para la próxima sesión</h2><p>Antes de la apertura, comprobar el enlace de la API, el cliente conectado y la coincidencia de posiciones. Después de una actualización, validar puerto y permisos. Tras una reconexión, cotejar cada señal con el registro de órdenes y con los stops activos del bróker antes de considerar un reenvío.</p></article>'
+}
+function audit(){
+return '<div class="split">'+panel("Conciliación · Prueba completa en USD",[
+["12 salidas automáticas",cash(-10010)],["2 salidas manuales",cash(38965)],["P&L bruto por ejecuciones",cash(28955)],["Costos implícitos estimados",fmt(-64.26)],["Neto estimado",cash(28890.74)]],"El neto queda sujeto a la revisión del extracto de IBKR Paper. Estos importes cubren el período completo, con independencia de los filtros.")+
+panel("Ventas del 24 de diciembre",[
+["ES · 12:54:26 · ID 2",cash(24875)],["YM · 13:29:36 · ID 3",cash(14090)],["Bruto de ambas ventas",cash(38965)],["Realized P/L de ambas ventas",cash(38956.04)],["Posición final en los cinco mercados","0 contratos"]],"El P&L flotante de +USD 39.295,01 observado a las 12:33 se excluye para evitar contarlo dos veces.")+'</div>'+
+'<article class="text"><h2>Diferencias entre ejecuciones e historial</h2><h3>NQZ6 · 26 y 30 de noviembre &nbsp; '+idlink("01")+' · '+idlink("03")+'</h3><p>Las dos compras y las dos ventas de Nasdaq-100 suman +USD 26.820 brutos. Positions History presenta +USD 6.333,02 y +USD 30.005,52. El total de +USD 36.338,54 supera el bruto reconstruido en USD 9.518,54. El 26 de noviembre el costo medio de la posición restante cambió de 25.910,737 a 25.434,362 sin otra ejecución visible. Se usaron los precios de Orders, pendientes de conciliación con el extracto.</p><h3>ESZ6 · 7 de diciembre &nbsp; '+idlink("05")+' · '+idlink("07")+'</h3><p>La venta 1255 y la compra 1256 se ejecutaron en el mismo segundo a precios distintos. El saldo agregado siguió en un contrato. Al separar las estrategias se reconoce la pérdida de USD 7.037,50 de la primera y se conserva el precio de entrada de la segunda.</p></article>'+
+'<article class="text"><h2>Definiciones y alcance</h2><h3>Ventana de medición</h3><p>Del 24 de noviembre a las 10:30:01 al 24 de diciembre de 2026 a las 13:30, hora del VPS (UTC−4). Son 31 fechas calendario y 30 noches. La primera entrada fue NQZ6, orden 1222. La última venta fue YMH7, orden 3. Se excluyen las acciones y los movimientos del sistema anterior, incluido XAIZ26. De las 14 estrategias supervisadas, ocho nombres distintos registraron operaciones.</p>'+
+'<h3>P&L de cada trade</h3><p>Se empareja cada compra ejecutada con su venta por contrato, estrategia e identificador. El resultado bruto es la diferencia entre venta y compra multiplicada por un contrato y por el valor del punto. Cada punto equivale a USD 50 en ES y RTY, USD 20 en NQ y USD 5 en YM y NKD. Z6 identifica diciembre de 2026 y H7, marzo de 2027. El cambio de vencimiento se hizo sin posición y no agrega beneficio.</p>'+
+'<h3>Costos de la simulación</h3><p>El neto descuenta USD 4,48 por cada una de 13 operaciones y USD 6,02 por la de NKD, una sola vez por ida y vuelta. Se infieren de la diferencia observada entre el bruto y Realized P/L. El 24 de diciembre, por ejemplo, ES registró USD 24.870,52 frente a USD 24.875 brutos. Los costos de las 28 ejecuciones siguen pendientes de confirmación.</p>'+
+'<h3>Lectura de las métricas</h3><p>El profit factor divide las ganancias acumuladas por el valor absoluto de las pérdidas. La tasa de acierto divide operaciones positivas entre cierres. El drawdown mide el retroceso frente al máximo acumulado desde cero en cada selección. La fecha del valle se calcula al final del día. Las sesiones sin ventas quedan sin P&L realizado nuevo.</p>'+
+'<h3>Límites de la prueba</h3><p>El período incluye una desconexión y dos cierres manuales. La selección de salidas automáticas omite esas dos operaciones completas. No se asignan precios hipotéticos a señales sin ejecución. Sin capital inicial ni una serie diaria de patrimonio a mercado, quedan fuera el retorno porcentual de la cuenta, Sharpe, Sortino, CAGR y drawdown porcentual. Tampoco hay datos suficientes para cuantificar las excursiones intradía por trade.</p>'+
+'<h3>Fuentes internas</h3><p>Control del 24 de noviembre, Orders y Positions History de MultiCharts en el VPS revisados el 29 de diciembre, registros de conexión de IB Gateway, Logs y revisión del 17 y 18 de diciembre, seguimiento del 23, Open Positions y Strategy Positions del 24 y especificaciones de contratos de CME Group. La demora de la actualización procede del relato operativo. Las horas del rechazo y la reconexión proceden del registro de la plataforma.</p></article>'
+}
+function press(){
+for(let key of ["period","mode","tab","chart"]){for(let b of qa("[data-"+key+"]")){let on=st[key]===b.dataset[key];b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))}}
+}
+function navigate(tab,scroll=false){
+st.tab=tab;for(let p of qa(".page"))p.hidden=p.id!==tab;
+press();if(tab==="home")draw();
+if(scroll)root.querySelector("nav").scrollIntoView({block:"start"})
+}
+function render(){
+let xs=select(),s=stats(xs),r=range(),label=r[0]+" – "+r.at(-1)+"/2026 · Por fecha de salida · "+xs.length+" de 14 operaciones · "+new Set(xs.map(t=>t.str)).size+" estrategias · "+new Set(xs.map(t=>t.a)).size+" mercados · "+basis()+" en USD";
+$("selected26").textContent=label;$("scope26").textContent=label+" · "+[st.market,st.strategy,st.reason,st.mode==="auto"?"Automáticas":st.mode==="manual"?"Manuales":"all"].filter(k=>k!=="all").join(" · ");
+$("count26").textContent=xs.length;
+overview(xs,s);$("metrics").innerHTML=metrics(xs,s);ledger(xs);$("groups").innerHTML=groups(xs);$("daily").innerHTML=daily(xs,s);$("incidents").innerHTML=incidents();$("audit").innerHTML=audit();navigate(st.tab)
+}
+const selectors=["market","strategy","reason","cost"];
+function update(){
+for(let key of selectors)$(key+"26").value=st[key];
+$("lookup26").value="";render()
+}
+function reset(){
+Object.assign(st,{period:"all",mode:"all",market:"all",strategy:"all",reason:"all",cost:"gross",chart:"sum",sort:"n",dir:1,filter:"all"});update()
+}
+$("strategy26").innerHTML+=[...new Set(trades.map(t=>t.str))].sort().map(k=>'<option>'+k+'</option>').join("");
+for(let key of selectors)$(key+"26").onchange=e=>{st[key]=e.target.value;if(key==="reason"&&st.reason!=="all")st.mode="all";update()};
+$("lookup26").oninput=()=>ledger(select());$("reset26").onclick=reset;
+$("close26").onclick=()=>$("detail26").close();
+root.addEventListener("click",e=>{
+let b=e.target.closest("button");if(!b)return;
+let z=b.dataset;if(z.tab){navigate(z.tab,!b.closest("nav"));return}
+if(z.mode){st.mode=z.mode;st.reason="all";update();return}
+if(z.period){st.period=z.period;update();return}
+if(z.chart){st.chart=z.chart;press();draw();return}
+if(z.id){info(z.id);return}
+if(z.event!==undefined){if($("detail26").open)$("detail26").close();st.filter="all";$("incidents").innerHTML=incidents();navigate("incidents");if(z.event==="7")$("incidents").scrollIntoView({block:"start"});else $("event26-"+z.event).scrollIntoView({block:"center"});return}
+if(z.filter){st.filter=z.filter;$("incidents").innerHTML=incidents();return}
+if(z.sort){st.dir=z.sort===st.sort?-st.dir:1;st.sort=z.sort;ledger(select());return}
+for(let key of ["market","strategy","reason"]){if(z["pick"+key]){st[key]=z["pick"+key];st.tab="orders";update();navigate("orders",true);return}}
+});
+let prior=null;
+function prepare(){
+if(prior)return;
+prior={q:$("lookup26").value,filter:st.filter,tab:st.tab};$("lookup26").value="";st.filter="all";st.tab="home";render()
+}
+function restore(){
+if(!prior)return;
+let r=prior;prior=null;st.filter=r.filter;st.tab=r.tab;$("lookup26").value=r.q;render()
+}
+$("print26").onclick=()=>{prepare();try{window.print()}finally{restore()}};
+window.addEventListener("beforeprint",prepare);window.addEventListener("afterprint",restore);
+window.addEventListener("resize",()=>{if(st.tab==="home")draw()});
+update();
+if(typeof ResizeObserver!=="undefined"){let last=0;new ResizeObserver(entries=>{let w=entries[0].contentRect.width;if(w&&w!==last&&st.tab==="home"){last=w;draw()}}).observe($("plot"))}
+})();
+</script>
+</div>
+</body></html>
